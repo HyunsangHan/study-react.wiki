@@ -1,6 +1,6 @@
 ## 참고사항
 - 이 노트는 나의 편의에 맞게 필요 부분만 적은 것임
-- Inflearn에 있는 윤지수님의 무료강좌 <모던 자바스크립트(javascript) 개발을 위한 ES6 강좌>를 보고 필기한 내용임
+- Inflearn에 있는 윤지수님의 무료강좌 `<모던 자바스크립트(javascript) 개발을 위한 ES6 강좌>`를 보고 필기한 내용임
 https://www.inflearn.com/course/es6-%EA%B0%95%EC%A2%8C-%EC%9E%90%EB%B0%94%EC%8A%A4%ED%81%AC%EB%A6%BD%ED%8A%B8#
 - 최소한, ES5를 아주 약간은 알고 있다는 가정 하에 참고해봄직 함
 
