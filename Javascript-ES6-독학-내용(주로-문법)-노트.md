@@ -274,7 +274,8 @@ myObj.runTimeout();
 
 ```ES6
 function box(value, size) {
-  return value * size || 1;
+  size = size || 1;
+  return value * size;
 }
 console.log(sum(3, 10)); // 결과: 30
 console.log(sum(3)); // 결과: 3
