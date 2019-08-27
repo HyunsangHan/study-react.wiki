@@ -90,8 +90,8 @@ let newData = prevData.map(value => {value + "!"});
 위와 같이 하면 모든 요소의 값에 !가 붙어서 나옴
 
 <details>
-<summary>[예제 1] filter, include, from 을 사용해 e가 포함된 배열을 만들어 반환하기 (정답보기!)</summary>
-<div markdown="1">
+  <summary>[예제 1] filter, include, from 을 사용해 e가 포함된 배열을 만들어 반환하기 (내가 작성한 답안 보기!)</summary>
+  <div markdown="1">
 
 ```ES6
 function print() {
@@ -105,7 +105,7 @@ function print() {
 print();
 ```
 
-</div>
+  </div>
 </details>
 
 ## Destructuring Array
@@ -158,8 +158,8 @@ mySet.add("hi");
 위와 같이 쓰면, hi를 추가
 
 <details>
-<summary>[예제 2] 로또 번호 6가지 생성기 만들기 (정답보기!)</summary>
-<div markdown="1">
+  <summary style="color: blue; font-weight: bold">[예제 2] 로또 번호 6가지 생성기 만들기 (내가 작성한 답안 보기!)</summary>
+  <div markdown="1">
 
 ```ES6
 const SETTING = {
@@ -184,7 +184,7 @@ getRandomNumbers(maxNumber);
 lotto.forEach(n => {console.log(n)});
 ```
 
-</div>
+  </div>
 </details>
 
 ## WeakSet
@@ -202,7 +202,7 @@ const template = `<div>환영합니다 ${data[0].name}님</div>`
 * [참고] \`은 `backtick`이라고 부른다
 
 ## Tagged Template literals
-위와 같이 간단하지 않은 케이스에서는 function을 이용하는 방법도 있음.
+위와 같이 간단한 케이스면 상관없지만, 그렇지 않은 케이스에서는 function을 이용하는 방법도 있음.
 참고로 아래 예시에서는 items가 없는 경우가 있으므로 이에 대한 예외를 처리해주기 위해 function을 활용해야만 했다.
 
 ```ES6
@@ -242,7 +242,7 @@ const myObj = {
   runTimeout() {
     setTimeout(function() {
       this.printData();
-    }.bind(this), 200); //여기서, bind(this)를 생략하면 this === window이다.
+    }.bind(this), 200); //여기서, bind(this)를 생략하면 this === window이다. 따라서 this.printData();를 찾지 못해 에러가 난다.
   },
   printData() {
     console.log("Hi Hyunsang!");
@@ -259,7 +259,7 @@ const myObj = {
   runTimeout() {
     setTimeout(() => {
       this.printData();
-    }, 200); //bind로 감싸주지 않아도 이 함수를 감싼 객체를 this로 인식하게 됨
+    }, 200); //bind로 감싸주지 않아도 이 함수를 감싼 객체를 this로 인식하게 됨. 따라서 의도대로 this.printData();를 찾게 된다.
   },
   printData() {
      console.log("Hi Hyunsang!");
@@ -271,7 +271,6 @@ myObj.runTimeout();
 
 ## function의 default parameter
 아래 두가지 방법으로 함수 파라미터의 기본값 설정이 가능함  
-
 ```ES6
 function box(value, size) {
   size = size || 1;
@@ -288,14 +287,13 @@ console.log(sum(3, 10)); // 결과: 30
 console.log(sum(3)); // 결과: 3
 ```
 
-## rest parameter
+## Rest parameter
 가변인자인 arguments는 본래 가짜배열로 들어오게 되기 때문에 배열의 유용한 기능들을 쓰기 위해 진짜배열로 바꿔줘야 함.  
-spread operator와 좀 비슷하다고 볼 수 있는데, 매개변수에 …이 들어가서 배열로 받으면 rest parameter라고 보면 됨.  
+Spread operator와 좀 비슷하다고 볼 수 있는데, 매개변수에 …이 들어가서 배열로 받으면 Rest parameter라고 보면 됨.  
 
 ```ES6
-function checkNum() {
-  const argArray = Array.prototype.slice.call(arguments);
-  console.log(toString.call(argArray));
+function checkNum() { //NOT rest parameter
+  const argArray = Array.prototype.slice.call(arguments); //가짜배열인 arguments를 진짜배열인 argArray로 변환해주는 과정
   const result = argArray.every((v) => typeof v === "number")
   console.log(result);
 }
@@ -303,8 +301,7 @@ console.log(checkNum(10,2,3,4)); //true
 console.log(checkNum(10,2,3,4,"55")); //false
 ```
 ```ES6
-function checkNum(…argArray) { //rest parameter부분
-  console.log(toString.call(argArray));
+function checkNum(…argArray) { //rest parameter
   const result = argArray.every((v) => typeof v === "number")
   console.log(result);
 }
@@ -315,19 +312,20 @@ console.log(checkNum(10,2,3,4,"55")); //false
 
 ## ES6의 class
 원래 javascript에는 클래스가 없음. 오직 함수뿐인데, ES6에서는 class라는 '키워드'가 생겼다.  
-하지만 이는 모습만 class지, 사실은 내부적으로는 function 형태로 돌아가 실체는 함수라고 볼 수 있다.(타입을 찍어보면 함수라고 나옴) 
+하지만 이는 모습만 class지, 사실은 내부적으로는 function 형태로 돌아가 그 실체는 함수라고 볼 수 있다.(type을 찍어보면 함수라고 나옴) 
 가짜 class임에도, 가독성 면에서 장점을 지니므로 나름대로 쓸 만은 함.  
 
 참고로, 아래 두 예시는 완전히 같은 의미이다.
 ```ES6
 // 함수 형태 예시
-function Health(name) {
+function Health(name, healthTime) {
   this.name = name;
+  this.healthTime = healthTime;
 }
   
 Health.prototype.showHealth = function() {
   console.log("안녕하세요" + this.name);
-}
+} // Health 인스턴스의 __proto__(즉, prototype객체)에 showHealth 메서드를 넣겠다는 뜻임.
 
 const myHealth = new Health("Hyunsang");
 myHealth.showHealth(); // 안녕하세요 Hyunsang
@@ -335,13 +333,13 @@ myHealth.showHealth(); // 안녕하세요 Hyunsang
 ```ES6
 // 클래스 형태 예시
 class Health {
-  constructor(name, lastTime) {
+  constructor(name, healthTime) {
     this.name = name;
-    this.lastTime = lastTime;
+    this.healthTime = healthTime;
   }
   showHealth() {
     console.log("안녕하세요" + this.name);
-  } // 이게 사실은 __proto__(즉, prototype객체)에 들어감!
+  } // 이렇게만 써줘도 알아서 __proto__(즉, prototype객체)에 들어감!
 }
 
 const myHealth = new Health("Hyunsang");
@@ -358,10 +356,10 @@ const healthObj = {
 
 const myHealth = Object.create(healthObj);
 
-myHealth.healthTime = "11:20";
 myHealth.name = "Hyunsang";
+myHealth.healthTime = "11:20";
 
-console.log(myHealth);
+console.log(myHealth); //myHealth 바로 안에는 name, healthTime이 있고, __proto__ 안에 showHealth가 있음
 ```
 
 이는 아래와 같이 Object assign으로 좀더 짜임새 있게 구현 가능하다.
@@ -376,12 +374,11 @@ const healthObj = {
 const myHealth =  Object.assign(Object.create(healthObj), {
   name : "Hyunsang",
   healthTime : "11:20"
-}); //참고로 object create는 ES5 때 생긴 것임
+}); //참고로 object create는 ES5 때 이미 생긴 것임
 
-console.log(myHealth);
+console.log(myHealth); //myHealth 바로 안에는 name, healthTime이 있고, __proto__ 안에 showHealth가 있음
 ```
 
-## Object assign으로 immutable 객체만들기
 Object assign은 사실 immutable하게 object를 만드는 방법이기도 하다.
 
 ```ES6
@@ -394,20 +391,19 @@ const myHealth = Object.assign({}, prevObj, {
   "healthTime" : "12:30"
 });
 
-console.log(myHealth);
+console.log(myHealth); //healthTime property가 11:20이 아닌, 12:30로 찍힘.
 ```
 * Object assign 시 3가지 인자를 넣게 되는데, 첫번째 인자는 prototype에 들어갈 메서드고, 두번째 인자는 기존 객체, 세번째 인자는 변경할 객체이다. 이는 마치 HTTP의 patch메서드와 비슷한 느낌으로 볼 수 있어서 기존 객체와 비교 후 다른 부분만 갈아끼운다. 참고로, immutable이기 때문에 기존 객체는 보존된다. 심지어 세번째 인자에 빈 객체를 넣어도, 새로 객체를 만들어내기 때문에 값이 똑같을지언정 서로 다른 객체가 된다.
 
-## Object setPrototypeOf로 객체만들기
-문법은 이렇다.
+## Object setPrototypeOf
+setPrototypeOf로 객체를 만들기 위한 문법은 이렇다.
 ```ES6
 Object.setPrototypeOf(프로토타입설정할대상객체, 프로토타입안에들어가고싶은객체);
 ```
 
-## Object setPrototypeOf 로 객체간 prototype chain생성하기
-setPrototypeOf는 이렇게 prototype 객체를 통해 체이닝함으로써, 다른 객체의 메서드를 재사용할 수 있게 하는 데에 효율적.
+Object setPrototypeOf 로 객체간 prototype chain을 생성할 수 있어, 다른 객체의 메서드를 재사용할 수 있게 하는 데에 효율적이다.
 
-아래 예시를 보면, childObj의 __proto__에 있는 healthObj의 __proto__에 있는 healthChildObj의 setHealth와 showHealth를 사용하는 모습을 볼 수 있음.(순차적으로 내려가면서 setHealth 및 showHealth 메서드가 있는지를 찾게 되고, 못찾으면 더 아래 __proto__로 타고 내려가게 되는 것임)
+아래 예시를 보면, childObj의 __proto__에 있는 healthChildObj의 __proto__에 있는 healthObj의 setHealth와 showHealth를 사용하는 모습을 볼 수 있음.(순차적으로 내려가면서 setHealth 및 showHealth 메서드가 있는지를 찾게 되고, 못찾으면 더 아래 __proto__로 타고 내려가게 되는 것임)
 
 ```ES6
 //parent
