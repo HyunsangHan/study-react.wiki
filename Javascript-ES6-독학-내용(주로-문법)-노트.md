@@ -2,7 +2,7 @@
 - 이 노트는 나의 편의에 맞게 필요 부분만 적은 것이므로 자세한 내용보다는 핵심 위주임
 - Inflearn에 있는 윤지수님의 무료강좌 `<모던 자바스크립트(javascript) 개발을 위한 ES6 강좌>`를 보고 필기한 내용임
 https://www.inflearn.com/course/es6-%EA%B0%95%EC%A2%8C-%EC%9E%90%EB%B0%94%EC%8A%A4%ED%81%AC%EB%A6%BD%ED%8A%B8#
-- 최소한, ES5를 아주 약간은 알고 있다는 가정 하에 참고하는 게 좋으
+- 최소한, ES5를 아주 약간은 알고 있다는 가정 하에 참고하는 게 좋음
 
 ---
 
@@ -69,7 +69,7 @@ spread operator는 심지어 배열 중간에 낑겨넣을수도 있음
 
 ```ES6
 function sum(a,b,c) {
-   return a+b+c;
+   return a + b + c;
 }
 let pre = [100, 200, 300];
 console.log(sum(…pre));
@@ -77,9 +77,9 @@ console.log(sum(…pre));
 결과: 600
 
 ## from
-가짜배열도 진짜배열로 만들어주는 것
+가짜배열(node list 등)도 진짜배열로 만들어주는 것
 ```ES6
-myNewArray = Array.from(myArray) //여기서 myArray는 가짜배열
+myNewArray = Array.from(myArray) //여기서 myArray는 가짜배열이라 가정
 ```
 
 ## map
@@ -152,4 +152,149 @@ const template = `<div>환영합니다 ${data[0].name}님</div>`
 ```
 * [참고] \`은 `backtick`이라고 부른다
 
+## Tagged Template literals
+위와 같이 간단하지 않은 케이스에서는 function을 이용하는 방법도 있음.
+참고로 아래 예시에서는 items가 없는 경우가 있으므로 이에 대한 예외를 처리해주기 위해 function을 활용해야만 했다.
+
+```ES6
+const data = [
+  {
+    name : 'coffee-bean',
+    order : true,
+    items : ['americano', 'milk', 'green-tea']
+  },
+  {
+    name : 'starbucks',
+    order : false
+  }
+]
+
+function fn(tags, name, items) {
+  if(typeof items === "undefined") {
+    items = "주문 가능한 상품이 없습니다";
+  }
+  return (tags[0] + name + tags[1] + items + tags[2]);
+}
+
+data.forEach((v) => {
+  let template = fn`<div>welcome ${v.name}!!</div><h2>주문가능항목</h2><div>${v.items}</div>`;
+  document.querySelector("#message").innerHTML += template;
+});
+```
+
+## Arrow function
+우리가 늘상 쓰는 그 화살표함수.  
+화살표함수를 쓰면 this context를 유지하므로, .bind(this)를 생략해도 된다.  
+
+```ES6
+// NOT arrow function
+
+const myObj = {
+  runTimeout() {
+    setTimeout(function() {
+      this.printData();
+    }.bind(this), 200);
+  },
+  printData() {
+    console.log("Hi Hyunsang!");
+  }
+}
+
+myObj.runTimeout();
+```
+
+```ES6
+// arrow function
+
+const myObj = {
+  runTimeout() {
+    setTimeout(() => {
+      this.printData();
+    }, 200); //bind로 감싸주지 않아도 이 함수를 감싼 객체를 this로 인식하게 됨
+  },
+  printData() {
+     console.log("Hi Hyunsang!");
+  }
+}
+
+myObj.runTimeout();
+```
+
+## function의 default parameter
+아래 두가지 방법으로 함수 파라미터의 기본값 설정이 가능함  
+
+```ES6
+function box(value, size) {
+  return value * size || 1;
+}
+console.log(sum(3, 10)); // 결과: 30
+console.log(sum(3)); // 결과: 3
+```
+```ES6
+function box(value, size = 1) {
+  return value * size;
+}
+console.log(sum(3, 10)); // 결과: 30
+console.log(sum(3)); // 결과: 3
+```
+
+## rest parameter
+가변인자인 arguments는 본래 가짜배열로 들어오게 되기 때문에 배열의 유용한 기능들을 쓰기 위해 진짜배열로 바꿔줘야 함.  
+spread operator와 좀 비슷하다고 볼 수 있는데, 매개변수에 …이 들어가서 배열로 받으면 rest parameter라고 보면 됨.  
+
+```ES6
+function checkNum() {
+  const argArray = Array.prototype.slice.call(arguments);
+  console.log(toString.call(argArray));
+  const result = argArray.every((v) => typeof v === "number")
+  console.log(result);
+}
+console.log(checkNum(10,2,3,4)); //true
+console.log(checkNum(10,2,3,4,"55")); //false
+```
+```ES6
+function checkNum(…argArray) { //rest parameter부분
+  console.log(toString.call(argArray));
+  const result = argArray.every((v) => typeof v === "number")
+  console.log(result);
+}
+console.log(checkNum(10,2,3,4)); //true
+console.log(checkNum(10,2,3,4,"55")); //false
+```
+* 참고로 위 예시에서 every라는 것은, 모든 케이스가 만장일치로 true일 때 true를 반환한다.
+
+## ES6의 class
+원래 javascript에는 클래스가 없음. 오직 함수뿐인데, ES6에서는 class라는 '키워드'가 생겼다.  
+하지만 이는 모습만 class지, 사실은 내부적으로는 function 형태로 돌아가 실체는 함수라고 볼 수 있다.(타입을 찍어보면 함수라고 나옴) 
+가짜 class임에도, 가독성 면에서 장점이 있어서 쓸 만은 함.  
+
+참고로, 아래 두 예시는 완전히 같은 의미이다.
+```ES6
+// 함수 형태 예시
+function Health(name) {
+  this.name = name;
+}
+  
+Health.prototype.showHealth = function() {
+  console.log("안녕하세요" + this.name);
+}
+
+const myHealth = new Health("Hyunsang");
+myHealth.showHealth(); // 안녕하세요 Hyunsang
+```
+```ES6
+// 클래스 형태 예시
+class Health {
+  constructor(name, lastTime) {
+    this.name = name;
+    this.lastTime = lastTime;
+  }
+  showHealth() {
+    console.log("안녕하세요" + this.name);
+  }
+}
+
+const myHealth = new Health("Hyunsang");
+myHealth.showHealth(); // 안녕하세요 Hyunsang
+```
 ## 이후 더 업데이트 예정!!
