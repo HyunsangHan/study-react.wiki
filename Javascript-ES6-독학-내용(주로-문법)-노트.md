@@ -1,8 +1,8 @@
 ## 참고사항
-- 이 노트는 나의 편의에 맞게 필요 부분만 적은 것임
+- 이 노트는 나의 편의에 맞게 필요 부분만 적은 것이므로 자세한 내용보다는 핵심 위주임
 - Inflearn에 있는 윤지수님의 무료강좌 `<모던 자바스크립트(javascript) 개발을 위한 ES6 강좌>`를 보고 필기한 내용임
 https://www.inflearn.com/course/es6-%EA%B0%95%EC%A2%8C-%EC%9E%90%EB%B0%94%EC%8A%A4%ED%81%AC%EB%A6%BD%ED%8A%B8#
-- 최소한, ES5를 아주 약간은 알고 있다는 가정 하에 참고해봄직 함
+- 최소한, ES5를 아주 약간은 알고 있다는 가정 하에 참고하는 게 좋으
 
 ---
 
@@ -23,14 +23,15 @@ const list = ["apple", "orange", "watermelon"];
 list.push("banana");
 ```
 하면 기존 list에 banana가 아예 들어가버림.(const임에도 불구하고!)
-반면에 conscat을 이용하여 아래와 같이 작성하면 아예 새로 복사를 떠서 넣으니까 원본 훼손 없음
+반면에 concat을 이용하여 아래와 같이 작성하면 아예 새로 복사를 떠서 넣으니까 원본 훼손 없음
 ```ES6
 const list = ["apple", "orange", "watermelon"];
 const listNew = [].concat(list, "banana")
 ```
 
 ## ES6의 새로운 메서드들
-(가정: str이라는 문자열을 예를 들어 "Hello, Hyunsang"이라고 선언 및 초기화해뒀다고 치자)
+> (가정: str이라는 문자열을 예를 들어 "Hello, Hyunsang"이라고 선언 및 초기화해뒀다고 치자)  
+
 Hello로 시작하는 문자열인지 확인
 ```ES6
 str.startsWith("Hello")
@@ -60,7 +61,7 @@ let newData = […pre];
 ```
 위 두 가지를 각각을 콘솔찍어보면 같게 찍힘  
 
-하지만! === 관계는 아님. 즉, immutable array라는 뜻(concat과 마찬가지)  
+하지만 === 관계는 아님!! 즉, immutable array라는 뜻(concat과 마찬가지)  
 
 spread operator는 심지어 배열 중간에 낑겨넣을수도 있음
 
