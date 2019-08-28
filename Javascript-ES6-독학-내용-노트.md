@@ -425,7 +425,7 @@ const healthChildObj = {
 Object.setPrototypeOf(healthChildObj, healthObj);
 
 const childObj = Object.setPrototypeOf({
-  Age : 22
+  age : 22
 }, healthChildObj);
 
 childObj.setHealth("11:55");
