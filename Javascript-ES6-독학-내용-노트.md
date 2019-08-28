@@ -7,7 +7,7 @@ https://www.inflearn.com/course/es6-%EA%B0%95%EC%A2%8C-%EC%9E%90%EB%B0%94%EC%8A%
 ---
 
 ## ES6란?
-ES6 === ES2015
+ES6 === ECMA2015
 
 ## let과 const(var와 다른 점)
 둘 다 var와 다르게 block level scope. let은 가변적, const는 불변적. (하지만 const도 아예 불변이라고 볼 수는 없음!)  
@@ -63,12 +63,12 @@ let newData = […pre];
 
 하지만 === 관계는 아님!! 즉, immutable array라는 뜻(concat과 마찬가지)  
 
-spread operator는 심지어 배열 중간에 낑겨넣을수도 있음
+Spread operator는 심지어 배열 중간에 끼워넣을수도 있음
 
 함수 매개변수에 여러개 할당할 때도 많이 쓴다. 아래의 예시를 보자.
 
 ```ES6
-function sum(a,b,c) {
+function sum(a, b, c) {
    return a + b + c;
 }
 let pre = [100, 200, 300];
@@ -242,7 +242,7 @@ const myObj = {
   runTimeout() {
     setTimeout(function() {
       this.printData();
-    }.bind(this), 200); //여기서, bind(this)를 생략하면 this === window이다. 따라서 this.printData();를 찾지 못해 에러가 난다.
+    }.bind(this), 200); // 여기서, bind(this)를 생략하면 this === window이다. 따라서 this.printData();를 찾지 못해 에러가 난다.
   },
   printData() {
     console.log("Hi Hyunsang!");
@@ -259,7 +259,7 @@ const myObj = {
   runTimeout() {
     setTimeout(() => {
       this.printData();
-    }, 200); //bind로 감싸주지 않아도 이 함수를 감싼 객체를 this로 인식하게 됨. 따라서 의도대로 this.printData();를 찾게 된다.
+    }, 200); // bind로 감싸주지 않아도 이 함수를 감싼 객체를 this로 인식하게 됨. 따라서 의도대로 this.printData();를 찾게 된다.
   },
   printData() {
      console.log("Hi Hyunsang!");
@@ -292,21 +292,21 @@ console.log(sum(3)); // 결과: 3
 Spread operator와 좀 비슷하다고 볼 수 있는데, 매개변수에 …이 들어가서 배열로 받으면 Rest parameter라고 보면 됨.  
 
 ```ES6
-function checkNum() { //NOT rest parameter
+function checkNum() { // NOT rest parameter
   const argArray = Array.prototype.slice.call(arguments); //가짜배열인 arguments를 진짜배열인 argArray로 변환해주는 과정
   const result = argArray.every((v) => typeof v === "number")
   console.log(result);
 }
-console.log(checkNum(10,2,3,4)); //true
-console.log(checkNum(10,2,3,4,"55")); //false
+console.log(checkNum(10,2,3,4)); // true
+console.log(checkNum(10,2,3,4,"55")); // false
 ```
 ```ES6
-function checkNum(…argArray) { //rest parameter
+function checkNum(…argArray) { // rest parameter
   const result = argArray.every((v) => typeof v === "number")
   console.log(result);
 }
-console.log(checkNum(10,2,3,4)); //true
-console.log(checkNum(10,2,3,4,"55")); //false
+console.log(checkNum(10,2,3,4)); // true
+console.log(checkNum(10,2,3,4,"55")); // false
 ```
 * 참고로 위 예시에서 every라는 것은, 모든 케이스가 만장일치로 true일 때 true를 반환한다.
 
@@ -359,7 +359,7 @@ const myHealth = Object.create(healthObj);
 myHealth.name = "Hyunsang";
 myHealth.healthTime = "11:20";
 
-console.log(myHealth); //myHealth 바로 안에는 name, healthTime이 있고, __proto__ 안에 showHealth가 있음
+console.log(myHealth); // myHealth 바로 안에는 name, healthTime이 있고, __proto__ 안에 showHealth가 있음
 ```
 
 이는 아래와 같이 Object assign으로 좀더 짜임새 있게 구현 가능하다.
@@ -374,9 +374,9 @@ const healthObj = {
 const myHealth =  Object.assign(Object.create(healthObj), {
   name : "Hyunsang",
   healthTime : "11:20"
-}); //참고로 object create는 ES5 때 이미 생긴 것임
+}); // 참고로 object create는 ES5 때 이미 생긴 것임
 
-console.log(myHealth); //myHealth 바로 안에는 name, healthTime이 있고, __proto__ 안에 showHealth가 있음
+console.log(myHealth); // myHealth 바로 안에는 name, healthTime이 있고, __proto__ 안에 showHealth가 있음
 ```
 
 Object assign은 사실 immutable하게 object를 만드는 방법이기도 하다.
@@ -391,7 +391,7 @@ const myHealth = Object.assign({}, prevObj, {
   "healthTime" : "12:30"
 });
 
-console.log(myHealth); //healthTime property가 11:20이 아닌, 12:30로 찍힘.
+console.log(myHealth); // healthTime property가 11:20이 아닌, 12:30로 찍히게 됨
 ```
 * Object assign 시 3가지 인자를 넣게 되는데, 첫번째 인자는 prototype에 들어갈 메서드고, 두번째 인자는 기존 객체, 세번째 인자는 변경할 객체이다. 이는 마치 HTTP의 patch메서드와 비슷한 느낌으로 볼 수 있어서 기존 객체와 비교 후 다른 부분만 갈아끼운다. 참고로, immutable이기 때문에 기존 객체는 보존된다. 심지어 세번째 인자에 빈 객체를 넣어도, 새로 객체를 만들어내기 때문에 값이 똑같을지언정 서로 다른 객체가 된다.
 
@@ -429,9 +429,65 @@ const childObj = Object.setPrototypeOf({
 }, healthChildObj);
 
 childObj.setHealth("11:55");
-childObj.showHealth();
+childObj.showHealth(); // 오늘 운동시간 : 11:55
 ```
 
-## 이후 더 업데이트 예정!!
+## module(export & import)
+js에서 module의 export와 import는 아직 실험적인 단계로 보여짐. 아직 일부 브라우저에서는 호환이 안되고 있어서, Webpack 기반의 build 환경과 Babel과 같은 transpiling이 필요하기 때문.
+
+```ES6
+// myLogger.js
+
+export default function makeLog(data) {
+  console.log(data);
+}
+
+export const getCurrentTime = () => {
+  return Date.now();
+}
+```
+```ES6
+// app.js
+
+import makeLog, { getCurrentTime } from './myLogger' // .js확장자는 웹팩을 설정하면 이렇게 생략이 가능함
+
+makeLog(`현재 시각은 ${getCurrentTime()}`);
+```
+- export를 쓰는 경우, 객체가 export되는 것이므로 import할 때 마치 Destructuring 하듯이 중괄호를 붙여 받아줘야 함
+- 반면에 export default를 쓰면 중괄호 없이 import 해올 수 있음
+- export default 는 const나 let과 같은 줄 내에 이어서 작성하지 못한다고 가이드가 되어있음. 평소에 React 쓸 때에도 이를 따로 맨 마지막쯤에 이를 써왔는데 이 이유 때문임.
+
+## Proxy와 Interception
+Proxy는 객체를 변경하거나(set) 얻으려거나(get) 등을 할 때 중간에 부수적인 일들을 할 수 있게 해주는 껍데기임.  
+아직 프록시에 대한 활용법이 많이 알려지진 않았는데, log를 남기거나, 다른 데이터에도 영향을 미치게 할 때 쓰면 유용할 수 있음.  
+
+문법은 이렇다.
+
+```ES6
+const 프록시객체 = new Proxy(원래있던 객체, {조작할 내용});
+```
+
+아래는 실제로 활용한 예다.
+Interception 후 getter, setter가 작동하게 되어있고, 특히 setter에서는 몇번 set되었는지 횟수를 기록하게끔 구현되었다.
+
+```ES6
+const myObj = {name : 'Hyunsang', countChange : 0 };
+const myProxy = new Proxy(myObj, {
+  get : function(target, property, receiver) {
+    console.log('성공적인 get value');
+  },
+  set : function(target, property, value) {
+    console.log('성공적인 set value');
+    target['countChange']++; // 변화가 일어날 때마다 횟수를 1씩 증가시켜줌
+    target[property] = value;
+  }
+});
+```
+이 상황에서 getter, setter를 작동시키면?
+```console
+proxy.name // 성공적인 get value \n "Hyunsang"
+proxy.name = "HS" // 성공적인 set value  \n "HS" 
+```
+
 
 
