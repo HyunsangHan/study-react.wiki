@@ -485,8 +485,8 @@ const myProxy = new Proxy(myObj, {
 ```
 이 상황에서 getter, setter를 작동시키면?
 ```console
-proxy.name // 성공적인 get value \n "Hyunsang"
-proxy.name = "HS" // 성공적인 set value  \n "HS" 
+myProxy.name // 성공적인 get value \n "Hyunsang"
+myProxy.name = "HS" // 성공적인 set value  \n "HS" 
 ```
 
 
