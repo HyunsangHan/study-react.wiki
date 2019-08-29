@@ -1,11 +1,11 @@
-## 참고사항
+# Javascript ES6
+### 참고사항
 - 이 노트는 나의 편의에 맞게 필요 부분만 적은 것이므로 자세한 내용보다는 핵심 위주임
 - Inflearn에 있는 윤지수님의 무료강좌 `<모던 자바스크립트(javascript) 개발을 위한 ES6 강좌>`를 보고 필기한 내용임
 https://www.inflearn.com/course/es6-%EA%B0%95%EC%A2%8C-%EC%9E%90%EB%B0%94%EC%8A%A4%ED%81%AC%EB%A6%BD%ED%8A%B8#
 - 최소한, ES5를 아주 약간은 알고 있다는 가정 하에 참고하는 게 좋음
 
 ---
-
 ## ES6란?
 ES6 === ECMA2015
 
@@ -488,6 +488,14 @@ const myProxy = new Proxy(myObj, {
 myProxy.name // 성공적인 get value \n "Hyunsang"
 myProxy.name = "HS" // 성공적인 set value  \n "HS" 
 ```
+# ES6와 관련된 기타 등등
+### Webpack
+Webpack의 기능은 대략 이렇다.
+- loader : 임포트 해서 쉽게 쓸 수 있게 해주는 것
+- plugin : 다양한 코드를(공백 줄이기, 파일에 코드를 추가로 넣어준다거나, 코드 검사한다거나) 묶여진 번들파일을 대상으로 작업을 수행할 수 있게 해주는 것
 
+### Babel
+ES6를 모든 브라우저에서 지원하는 건 아니다. 고로 Webpack에서 Babel을 load 해서 ES6를 ES5 코드로 transpiling해주는 것이 필요하다.
 
-
+### 실습 프로젝트(찜목록 만들기)
+이는 별도의 Wiki Page를 만들어 작성할 예정
