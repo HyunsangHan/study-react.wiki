@@ -1,0 +1,1 @@
+본래 React study를 위해 만든 Repository지만 Javascript ES6를 추가로 공부하게 되면서 본 Wiki에 기록하게 되었습니다.
