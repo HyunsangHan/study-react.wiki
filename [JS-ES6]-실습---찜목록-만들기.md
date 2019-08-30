@@ -18,10 +18,10 @@ module.exports = {
   }
 }
 ```
-5. index.html 파일 만들어두기(보여질 화면을 위한 html파일)
-6. npm run start : 웹팩을 실행시키기 => 그 결과로 bundle.js가 만들어진다!
-7. src 디렉토리를 만든 후 index.js를 그 안에 만들어주기. 테스트를 위해 ` console.log("성공이다");` 정도의 코드를 작성해둠.
-8. 아래와 같이 bundle.js를 index.html 후반부에 추가하여 불러오기
+5. npm run start : 웹팩을 실행시키기 => 그 결과로 bundle.js가 만들어진다!
+6. src 디렉토리를 만든 후 index.js를 그 안에 만들어주기. 테스트를 위해 ` console.log("성공이다");` 정도의 코드를 작성해둠.
+7. index.html(보여질 화면을 위한 html파일)을 만들고, 아래와 같이 script를 파일 후반부에 추가하여 bundle.js 불러오기
 ```html
 <script src="./list/bundle.js"></script>
 ```
+8. html파일을 브라우저에서 열기 => html파일의 내용과 더불어 console창에 "성공이다"가 찍히게 됨 (= 셋팅 완료)
