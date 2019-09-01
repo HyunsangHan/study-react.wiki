@@ -43,12 +43,12 @@ module.exports = {
   module : { 
     rules : [{
       test : /\.js$/, // 파일이름 정규표현식
-      include : path.resolve(__dirname, 'src'),
+      include : path.resolve(__dirname, 'src'), // src디렉토리에 있는 파일들을 대상으로 번들링하겠다는 뜻
       use : {
         loader : 'babel-loader',
         options : {
           presets : [
-            ['env', {
+            ['@babel/preset-env', { // 원래 강의에서는 'env'를 넣으라고 했으나, 모듈 import가 인식되지 않길래 구글링하여 '@babel/preset-env'로 대체함으로써 문제해결함
               'targets' : {
                 'browsers' : ["last 2 versions", "ie 9"] // 브라우저별 최근 2개버전, 그리고 명시적으로 ie 9도 타겟으로 트랜스파일링을 해달라는 뜻. 이에 따라, 필요한 플러그인들을 알아서 설치해줌.
               },
@@ -70,8 +70,8 @@ module.exports = {
 2. webpack.config.js의 output안에 `publicPath : '/dist'`를 설정해줌.(참고로 여기서 dist는 bundle이 담기는 디렉토리명임)
 devserver는 public path를 중요하게 보기 때문이라고 하며, 여기까지 설정하고나면 js파일을 수정하자마자 업데이트되어 브라우저에 반영되게 됨.
 3. src디렉토리에 안에 css디렉토리를 만들고 index.css만들기
-4. index.html에 `<link rel="stylesheet" href="./src/css/index.css">를 추가하여 css파일 불러오기 (참고로, 웹팩로더에 css로더를 설치하면 css파일을 위와같은 방식이 아니라 js에서 import형태로 불러올 수도 있음)
-5. src 아래에 대략 이런 식으로 main.js를 만들기 (테스트용)
+4. index.html에 `<link rel="stylesheet" href="./src/css/index.css">`를 추가하여 css파일 불러오기 (참고로, 웹팩로더에 css로더를 설치하면 css파일을 위와같은 방식이 아니라 js에서 import형태로 불러올 수도 있음)
+5. src 아래에 대략 이런 식으로 main.js를 만들기 (import가 잘 되는지 테스트용)
 ```es6
 class Blog {
   constructor() {
