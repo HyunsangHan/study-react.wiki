@@ -87,6 +87,124 @@ const myBlog = new blog();
 ```
 7. `npm run devserver` : localhost:8080에서 코드가 실시간으로 실행되는 것을 확인 가능
 
-### XHR통신
+## Keep 목록 구현하기
+- XHR통신(XMLHttpRequest)
 
-##추후 추가 예정
+
+
+debugger를 중간에 낑겨놓고 화면을 띄우면
+그 시점에서 이것저것 콘솔에서 디버깅해볼수있
+this가 달라진것 같다면
+
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>mini-pjt</title>
+    <link rel="stylesheet" href="./src/css/index.css">
+  </head>
+  <body>
+    <section class="controller">
+      <button class="load-btn">Load</button>
+    </section>
+    <section class="blog-list">
+      <h3>Total List</h3>
+      <ul>
+      </ul>
+    </section>
+    <section class="like-list">
+      <h4>Keep List</h4>
+      <ul>
+      </ul>
+    </section>
+  </body>
+  <script src="./dist/bundle.js"></script>
+</html>
+
+
+
+class Blog {
+	constructor() {
+		this.setInitVariables();
+		this.registerEvents();
+		this.keptSet = new Set();
+	}
+
+	setInitVariables() {
+		this.blogList = document.querySelector(".blog-list > ul");
+	}
+
+	registerEvents() {
+		const startBtn = document.querySelector(".load-btn");
+		const dataURL = "/data/data.json";
+
+		startBtn.addEventListener("click", () => {
+			this.setInitData(dataURL);
+		});
+
+		this.blogList.addEventListener("click", ({target}) => {
+			const targetClassName = target.className; 
+			if(targetClassName !== "keep" && targetClassName !=="unkeep") return;
+
+			const postTitle = target.previousElementSibling.textContent;
+
+			if(targetClassName === "unkeep") {
+				target.className = "keep";
+				target.innerText = "킵해두기";
+				this.keptSet.delete(postTitle);
+			} else {
+				target.className = "unkeep";
+				target.innerText = "킵취소";
+				this.keptSet.add(postTitle);
+			}
+
+			//내 찜 목록 뷰에 추가.
+			this.updateLikedList();
+			//dispatcher.emit("CHANGE_LIKE_LIST", {'title' : this.keptSet})
+
+		});
+
+	}
+
+	updateLikedList() {
+		const ul = document.querySelector(".like-list > ul");
+		let likedSum = "";
+
+		//li태그에 찜리스트를 넣고 한번의 innerHTML을 사용한다.
+		this.keptSet.forEach ( (v) => {
+			likedSum += `<li> ${v} </li>`;
+		})
+
+		ul.innerHTML = likedSum;
+	}
+
+	setInitData(dataURL) {
+		this.getData(dataURL, this.insertPosts.bind(this));
+	}
+
+	getData(dataURL, fn) {
+		const oReq = new XMLHttpRequest();
+		oReq.addEventListener("load", () => {
+			//const list = JSON.parse(JSON.parse(oReq.responseText).body);
+			const list = JSON.parse(oReq.responseText).body;
+			fn(list);
+		});
+		oReq.open('GET', dataURL);
+		oReq.send();
+	}
+
+	insertPosts(list) {
+		list.forEach((v) => {
+			this.blogList.innerHTML += `
+                <li>
+                    <a href=${v.link}> ${v.title} </a>
+                    <div class="keep">킵해두기</div>
+                </li>
+            `;
+		})
+	}
+}
+
+export default Blog;
