@@ -170,8 +170,8 @@ class Blog {
     const ul = document.querySelector(".keep-list > ul");
     let KeptTotal = ""; // Keep리스트를 모아둘 곳
 
-    this.keptSet.forEach ( (content) => {
-      KeptTotal+= `<li> ${content} </li>`;
+    this.keptSet.forEach ( (contentTitle) => {
+      KeptTotal+= `<li> ${contentTitle} </li>`;
     })
 
     ul.innerHTML = KeptTotal; // forEach를 통해 차곡차곡 모아둔 Keep 리스트를 한번에 innerHTML에 넣음
