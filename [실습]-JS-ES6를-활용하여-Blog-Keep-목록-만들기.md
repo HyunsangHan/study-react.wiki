@@ -87,15 +87,11 @@ const myBlog = new blog();
 ```
 7. `npm run devserver` : localhost:8080에서 코드가 실시간으로 실행되는 것을 확인 가능
 
-## Keep 목록 구현하기
-- XHR통신(XMLHttpRequest)
+## 본격적으로, Keep 목록 구현하기
+index.html 파일은 아래와 같다. main.js에서 querySelector를 이용하므로, 혹시라도 이거 읽는 분 main.js 읽을 때 참고하시라고 올려둔다.
 
-
-
-debugger를 중간에 낑겨놓고 화면을 띄우면
-그 시점에서 이것저것 콘솔에서 디버깅해볼수있
-this가 달라진것 같다면
-
+```HTML
+<!--index.html-->
 
 <!DOCTYPE html>
 <html>
@@ -114,7 +110,7 @@ this가 달라진것 같다면
       <ul>
       </ul>
     </section>
-    <section class="like-list">
+    <section class="keep-list">
       <h4>Keep List</h4>
       <ul>
       </ul>
@@ -122,89 +118,92 @@ this가 달라진것 같다면
   </body>
   <script src="./dist/bundle.js"></script>
 </html>
+```
 
 
+이제, main.js를 보자. 참고로 index.js에서는 main.js를 import해오기만 했고, 실질적인 js코드는 main.js에 있다고 보면 된다.
+
+```ES6
+// main.js
 
 class Blog {
 	constructor() {
-		this.setInitVariables();
-		this.registerEvents();
-		this.keptSet = new Set();
+		this.setInitVariables(); // 변수를 정의해주는 것임. 정확히는, blog-list라는 class의 section 하위 ul은 두번 이상 쓰이므로 재활용할 수 있도록 이걸 첫 load 시에 변수로 set해주려는 것임.
+		this.registerEvents(); // 클릭이벤트들을 정의해주는 것임.
+		this.keptSet = new Set(); // Keep이 눌린 블로그를 모아둘 곳임. 중복을 불허하기 위해 Set 자료형을 사용.
 	}
 
 	setInitVariables() {
-		this.blogList = document.querySelector(".blog-list > ul");
+		this.blogList = document.querySelector(".blog-list > ul"); // blog-list라는 class의 section 하위 ul을 선택해줌.
 	}
 
 	registerEvents() {
-		const startBtn = document.querySelector(".load-btn");
-		const dataURL = "/data/data.json";
+		const startBtn = document.querySelector(".load-btn"); // load 버튼을 선택해줌.
+		const dataURL = "/data/data.json"; // 원래는 외부API의 response를 받아오는 걸로 강의에는 나오지만, API URL이 바뀌어 이와 같이 local의 data를 가져오는 걸로 코드가 추후 변경되었음
 
 		startBtn.addEventListener("click", () => {
-			this.setInitData(dataURL);
+			this.setInitData(dataURL); // dataURL에 있는 data를 가져오는 것
 		});
 
-		this.blogList.addEventListener("click", ({target}) => {
+		this.blogList.addEventListener("click", ({target}) => { // 여기서 Destructuring이 쓰였다. (event객체를 받아도 됐었지만, 다 받는 것은 불필요하므로 {target}만 받은 것.)
 			const targetClassName = target.className; 
-			if(targetClassName !== "keep" && targetClassName !=="unkeep") return;
+			if(targetClassName !== "keep" && targetClassName !=="unkeep") return; // 사실 논리상 안써줘도 그만인 코드지만, 이를 써주지 않으면 '킵해두기'보다 상위 노드를 클릭한 경우에도 EventListener가 작동하는 불편한 점이 있을 수 있음
 
-			const postTitle = target.previousElementSibling.textContent;
+			const postTitle = target.previousElementSibling.textContent; // 참고로 textContent 대신 innerText라고 써줘도 무방
 
-			if(targetClassName === "unkeep") {
+			if(targetClassName === "unkeep") { // 킵취소를 누르는 경우
 				target.className = "keep";
 				target.innerText = "킵해두기";
 				this.keptSet.delete(postTitle);
-			} else {
+			} else { // 킵해두기를 누르는 경우
 				target.className = "unkeep";
 				target.innerText = "킵취소";
 				this.keptSet.add(postTitle);
 			}
 
-			//내 찜 목록 뷰에 추가.
-			this.updateLikedList();
-			//dispatcher.emit("CHANGE_LIKE_LIST", {'title' : this.keptSet})
-
+			this.updateKeptList(); //내 Keep 목록 뷰에 추가.
+			//dispatcher.emit("CHANGE_LIKE_LIST", {'title' : this.keptSet}) // <= 만약 이렇게 redux스럽게 코드를 작성한다면 윗줄 대비 의존성이 줄어들기 때문에 더 좋은 코드가 될 여지가 있다는 설명의 예시 코드
 		});
-
 	}
 
-	updateLikedList() {
-		const ul = document.querySelector(".like-list > ul");
-		let likedSum = "";
+	updateKeptList() {
+		const ul = document.querySelector(".keep-list > ul");
+		let KeptTotal = ""; // Keep리스트를 모아둘 곳
 
-		//li태그에 찜리스트를 넣고 한번의 innerHTML을 사용한다.
-		this.keptSet.forEach ( (v) => {
-			likedSum += `<li> ${v} </li>`;
+		this.keptSet.forEach ( (content) => {
+			KeptTotal+= `<li> ${content} </li>`;
 		})
 
-		ul.innerHTML = likedSum;
+		ul.innerHTML = KeptTotal; // forEach를 통해 차곡차곡 모아둔 Keep 리스트를 한번에 innerHTML에 넣음
 	}
 
 	setInitData(dataURL) {
-		this.getData(dataURL, this.insertPosts.bind(this));
+		this.getData(dataURL, this.insertPosts.bind(this)); // bind(this)를 써주지 않으면 this가 다르게 인식됨
 	}
 
-	getData(dataURL, fn) {
+	getData(dataURL, fn) { // load했을 때 data를 가져오는 것
 		const oReq = new XMLHttpRequest();
 		oReq.addEventListener("load", () => {
-			//const list = JSON.parse(JSON.parse(oReq.responseText).body);
 			const list = JSON.parse(oReq.responseText).body;
-			fn(list);
+			fn(list); // 여기서 fn은 사실 insertPosts였던 것.
 		});
 		oReq.open('GET', dataURL);
 		oReq.send();
 	}
 
-	insertPosts(list) {
-		list.forEach((v) => {
-			this.blogList.innerHTML += `
-                <li>
-                    <a href=${v.link}> ${v.title} </a>
-                    <div class="keep">킵해두기</div>
-                </li>
-            `;
+	insertPosts(list) { // load하여 가져온 data를 .blog-list > ul 내에 그려주는 것
+		list.forEach((content) => {
+	            this.blogList.innerHTML += `
+                        <li>
+                            <a href=${content.link}> ${content.title} </a>
+                            <div class="keep">킵해두기</div>
+                        </li>
+                    `;
 		})
 	}
 }
 
 export default Blog;
+```
+
+* 참고로, debugger라는 것을 코드 내에 끼워놓고 devserver를 run하여 브라우저를 띄우면 그 시점에서 이것저것 console에서 디버깅해볼 수 있다. this가 달라진 것 같다면 debugger를 통해 확인해보자!
