@@ -29,7 +29,7 @@ const list = ["apple", "orange", "watermelon"];
 const listNew = [].concat(list, "banana")
 ```
 
-## ES6의 새로운 메서드들
+## 특정 문자열 포함 여부 확인하기
 > (가정: str이라는 문자열을 예를 들어 "Hello, Hyunsang"이라고 선언 및 초기화해뒀다고 치자)  
 
 Hello로 시작하는 문자열인지 확인
