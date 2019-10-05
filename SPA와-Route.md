@@ -33,8 +33,18 @@
 - 하지만 히스토리 관리가 안된다. 뒤로가거나 앞으로 가거나 하면 브라우저는 내뜻대로 작동 안된다.
 
 ### Hash
-- 
-
+- Hash 방식은 URI 의 fragment identifier (예: #home )의 고유기능인 앵커(anchor) 를 사용한다. fragment identifier는 URI 에서 # 으로 시작하는 문자열인데 hash 또는 hash mark 라고 불린다.
+<a href="#home">HOME</a>
+href 어트리뷰트에 hash 를 사용한다. HOME 을 누르게 되면 hash 가 추가된 URI가 표시된다.
+hash 가 추가되면 URL 이 동일한 상태에서 URI 만 바뀌므로 서버에 어떤 요청도 하지않는다.
+다시말하면, hash 가 변경되어도 요청이 보내지지않으므로 페이지의 새로고침이 발생하지 않는다.
+URL 과 URI 의 차이
+hash 는 페이지가 새로고침이 되지않지만 논리적으로 페이지를 분리한다. 그렇기 때문에 히스토리 관리가 되는것이다.
+hash 방식은 hashchange 이벤트를 통해 hash 값 변경을 통해 AJAX 요청을 수행한다.
+장점
+기존의 AJAX 방식에서 히스토리 관리가 안됐다면 hash 방식은 히스토리 관리가 된다.
+단점
+여전히 SEO 이슈이다. 크롤러는 javascript 를 실행시키지 않기 때문에 hash 방식으로 만들어진 콘텐츠를 수집할 수 없다
 
 
 
